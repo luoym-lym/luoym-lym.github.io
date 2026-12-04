@@ -95,6 +95,71 @@
       font-size: 0.95rem;
       text-wrap: pretty;
     }
+    .travel-atlas { margin: 0.9rem 0 0; }
+    .travel-stage {
+      position: relative; isolation: isolate; overflow: hidden;
+      border: 1px solid var(--rule); border-radius: 0.5rem; background: #e1ebe5;
+    }
+    .travel-world, .uk-map { position: relative; }
+    .travel-stage img { display: block; width: 100%; height: auto; }
+    .travel-world { transform-origin: 49.5% 18%; }
+    .travel-stage.is-zoomed .travel-world {
+      position: absolute; inset: 0 0 auto; pointer-events: none;
+      transform: scale(5); opacity: 0;
+      transition: transform 430ms ease-in, opacity 410ms ease-in;
+    }
+    .travel-country:not([hidden]) {
+      position: relative; display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--paper); animation: unfold-map 350ms ease-out 160ms both;
+    }
+    @keyframes unfold-map { from { opacity: 0; } to { opacity: 1; } }
+    .map-pin, .world-return {
+      color: var(--ink); background: #fffaf0; cursor: pointer;
+      border: 1px solid #b5a68f; font: 400 0.875rem/1.4 var(--sans);
+    }
+    .map-pin {
+      position: absolute; z-index: 1; display: flex; align-items: center; gap: 0.35rem;
+      min-height: 1.9rem; padding: 0.22rem 0.5rem 0.22rem 0.3rem;
+      border-radius: 1rem; text-decoration: none; white-space: nowrap;
+      transform: translate(-0.62rem, -50%);
+    }
+    .map-pin::before {
+      content: ""; flex: none; width: 0.55rem; height: 0.55rem;
+      border-radius: 50%; background: #b0522f;
+    }
+    .map-pin:is(:hover, :focus-visible), .map-pin[aria-pressed="true"] {
+      border-color: var(--accent); background: #fff1d9; z-index: 2;
+    }
+    .travel-atlas :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .country-pin { left: 49.5%; top: 18%; }
+    .cambridge-pin { left: 61.089%; top: 74.754%; }
+    .london-pin {
+      left: 59.964%; top: 80.428%; flex-direction: row-reverse;
+      padding: 0.22rem 0.3rem 0.22rem 0.5rem; transform: translate(calc(-100% + 0.62rem),-50%);
+    }
+    .world-return {
+      position: absolute; left: 0.55rem; top: 0.55rem; border-radius: 0.3rem;
+      padding: 0.28rem 0.55rem;
+    }
+    .postcard {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(0.9rem, 3.5vw, 2rem); border-inline-start: 1px solid var(--rule);
+    }
+    .postcard small { font: 400 0.8rem/1.5 var(--sans); color: var(--secondary); }
+    .postcard h3 { margin: 0.45rem 0; font-size: clamp(1.25rem, 3vw, 1.75rem); line-height: 1.25; }
+    .postcard .dates { display: block; margin-top: 0.15rem; }
+    .travel-atlas figcaption {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem 1rem;
+      margin-top: 0.45rem; font: 400 0.8rem/1.6 var(--sans); color: var(--secondary);
+    }
+    .travel-atlas figcaption a { color: inherit; }
+    @media (max-width: 36rem) {
+      .travel-country:not([hidden]) { grid-template-columns: 1fr; }
+      .postcard { border-inline-start: 0; border-top: 1px solid var(--rule); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .travel-stage.is-zoomed .travel-world, .travel-country:not([hidden]) { transition: none; animation: none; }
+    }
     @media (max-width: 36rem) {
       .profile-intro {
         grid-template-columns: clamp(4.5rem, 20vw, 6.5rem) minmax(0, 1fr);
@@ -349,9 +414,97 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <p class="details publication-status">Accepted at AAAI 2027 · <a href="https://arxiv.org/abs/2609.01051">arXiv preprint</a></p>
       </article>
     </section>
+    <section aria-labelledby="travel">
+      <h2 id="travel">Travel map!</h2>
+      <figure class="travel-atlas">
+        <div class="travel-stage">
+          <div class="travel-world">
+            <img src="travel-world.webp" width="1200" height="600" alt="World map with the United Kingdom highlighted">
+            <a class="map-pin country-pin" href="#travel-notes" aria-label="Explore Cambridge and London in the United Kingdom">United Kingdom</a>
+          </div>
+          <div class="travel-country" hidden>
+            <div class="uk-map">
+              <img src="travel-uk.webp" width="720" height="720" alt="Map of the United Kingdom showing Cambridge and London in England">
+              <button class="world-return" type="button">World map</button>
+              <button class="map-pin cambridge-pin" type="button" aria-pressed="true">Cambridge</button>
+              <button class="map-pin london-pin" type="button" aria-pressed="false">London</button>
+            </div>
+            <div class="postcard" aria-live="polite" aria-atomic="true">
+              <small>United Kingdom</small>
+              <h3>Hello from Cambridge!</h3>
+              <p class="cambridge-note">University of Cambridge <span class="dates">July 19 – August 1</span></p>
+            </div>
+          </div>
+        </div>
+        <figcaption id="travel-notes">
+          <span class="map-hint">Cambridge and London, United Kingdom</span>
+          <span>Map data · <a href="https://www.naturalearthdata.com/">Natural Earth</a></span>
+        </figcaption>
+        <noscript><p>Cambridge · University of Cambridge · July 19 – August 1</p></noscript>
+      </figure>
+    </section>
     <footer>
       <p>This page looks a little empty for now, but we’re growing together, one line at a time! <span aria-hidden="true">🌱</span></p>
     </footer>
   </main>
+  <script>
+    const atlas = document.querySelector('.travel-atlas');
+    const stage = atlas.querySelector('.travel-stage');
+    const world = atlas.querySelector('.travel-world');
+    const country = atlas.querySelector('.travel-country');
+    const countryPin = world.querySelector('.country-pin');
+    const back = country.querySelector('.world-return');
+    const pins = country.querySelectorAll('.map-pin');
+    const note = country.querySelector('.cambridge-note');
+    const title = country.querySelector('.postcard h3');
+    const hint = atlas.querySelector('.map-hint');
+    const worldHint = 'Hover or tap the UK pin to explore Cambridge and London.';
+    hint.textContent = worldHint;
+    let hoverTimer;
+
+    function selectCity(pin) {
+      for (const other of pins) other.setAttribute('aria-pressed', String(other === pin));
+      title.textContent = 'Hello from ' + pin.textContent + '!';
+      note.hidden = !pin.classList.contains('cambridge-pin');
+    }
+
+    function openCountry(moveFocus) {
+      clearTimeout(hoverTimer);
+      if (!country.hidden) return;
+      country.hidden = false;
+      stage.classList.add('is-zoomed');
+      if (moveFocus || document.activeElement === countryPin) back.focus({preventScroll: true});
+      world.inert = true;
+      selectCity(pins[0]);
+      hint.textContent = 'Hover or tap a city to open its postcard.';
+    }
+
+    function showWorld() {
+      country.hidden = true;
+      world.inert = false;
+      stage.classList.remove('is-zoomed');
+      hint.textContent = worldHint;
+      countryPin.focus({preventScroll: true});
+    }
+
+    countryPin.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') hoverTimer = setTimeout(() => openCountry(false), 180);
+    });
+    countryPin.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+    countryPin.addEventListener('click', event => {
+      event.preventDefault();
+      openCountry(true);
+    });
+    for (const pin of pins) {
+      pin.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') selectCity(pin);
+      });
+      pin.addEventListener('click', () => selectCity(pin));
+    }
+    back.addEventListener('click', showWorld);
+    atlas.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !country.hidden) showWorld();
+    });
+  </script>
 </body>
 </html>
