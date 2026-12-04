@@ -144,11 +144,6 @@
     .postcard small { font: 400 0.8rem/1.5 var(--sans); color: var(--secondary); }
     .postcard h3 { margin: 0.45rem 0; font-size: clamp(1.25rem, 3vw, 1.75rem); line-height: 1.25; }
     .postcard .dates { display: block; margin-top: 0.15rem; }
-    .travel-atlas figcaption {
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem 1rem;
-      margin-top: 0.45rem; font: 400 0.8rem/1.6 var(--sans); color: var(--secondary);
-    }
-    .travel-atlas figcaption a { color: inherit; }
     @media (max-width: 36rem) {
       .travel-country:not([hidden]) { grid-template-columns: 1fr; }
       .postcard { border-inline-start: 0; border-top: 1px solid var(--rule); }
@@ -416,7 +411,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="travel-stage">
           <div class="travel-world">
             <img src="travel-world.webp" width="1200" height="600" alt="World map with the United Kingdom highlighted">
-            <a class="map-pin country-pin" href="#travel-notes" aria-label="Explore Cambridge in the United Kingdom">United Kingdom</a>
+            <a class="map-pin country-pin" href="#cambridge-visit" aria-label="Explore Cambridge in the United Kingdom">United Kingdom</a>
           </div>
           <div class="travel-country" hidden>
             <div class="uk-map">
@@ -431,11 +426,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
           </div>
         </div>
-        <figcaption id="travel-notes">
-          <span class="map-hint">Cambridge, United Kingdom</span>
-          <span>Map data · <a href="https://www.naturalearthdata.com/">Natural Earth</a></span>
-        </figcaption>
-        <noscript><p>Cambridge · University of Cambridge · July 19 – August 1</p></noscript>
+        <noscript><p id="cambridge-visit">Cambridge · University of Cambridge · July 19 – August 1</p></noscript>
       </figure>
     </section>
     <footer>
@@ -449,10 +440,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const country = atlas.querySelector('.travel-country');
     const countryPin = world.querySelector('.country-pin');
     const back = country.querySelector('.world-return');
-    const hint = atlas.querySelector('.map-hint');
-    const cityCaption = hint.textContent;
-    const worldHint = 'Hover or tap the UK pin to explore Cambridge.';
-    hint.textContent = worldHint;
     let hoverTimer;
 
     function openCountry(moveFocus) {
@@ -462,14 +449,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       stage.classList.add('is-zoomed');
       if (moveFocus || document.activeElement === countryPin) back.focus({preventScroll: true});
       world.inert = true;
-      hint.textContent = cityCaption;
     }
 
     function showWorld() {
       country.hidden = true;
       world.inert = false;
       stage.classList.remove('is-zoomed');
-      hint.textContent = worldHint;
       countryPin.focus({preventScroll: true});
     }
 
