@@ -127,16 +127,12 @@
       content: ""; flex: none; width: 0.55rem; height: 0.55rem;
       border-radius: 50%; background: #b0522f;
     }
-    .map-pin:is(:hover, :focus-visible), .map-pin[aria-pressed="true"] {
+    .country-pin:is(:hover, :focus-visible), .cambridge-pin {
       border-color: var(--accent); background: #fff1d9; z-index: 2;
     }
     .travel-atlas :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .country-pin { left: 49.5%; top: 18%; }
-    .cambridge-pin { left: 61.089%; top: 74.754%; }
-    .london-pin {
-      left: 59.964%; top: 80.428%; flex-direction: row-reverse;
-      padding: 0.22rem 0.3rem 0.22rem 0.5rem; transform: translate(calc(-100% + 0.62rem),-50%);
-    }
+    .cambridge-pin { left: 61.089%; top: 74.754%; cursor: default; }
     .world-return {
       position: absolute; left: 0.55rem; top: 0.55rem; border-radius: 0.3rem;
       padding: 0.28rem 0.55rem;
@@ -420,24 +416,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="travel-stage">
           <div class="travel-world">
             <img src="travel-world.webp" width="1200" height="600" alt="World map with the United Kingdom highlighted">
-            <a class="map-pin country-pin" href="#travel-notes" aria-label="Explore Cambridge and London in the United Kingdom">United Kingdom</a>
+            <a class="map-pin country-pin" href="#travel-notes" aria-label="Explore Cambridge in the United Kingdom">United Kingdom</a>
           </div>
           <div class="travel-country" hidden>
             <div class="uk-map">
-              <img src="travel-uk.webp" width="720" height="720" alt="Map of the United Kingdom showing Cambridge and London in England">
+              <img src="travel-uk.webp" width="720" height="720" alt="Map of the United Kingdom showing Cambridge in England">
               <button class="world-return" type="button">World map</button>
-              <button class="map-pin cambridge-pin" type="button" aria-pressed="true">Cambridge</button>
-              <button class="map-pin london-pin" type="button" aria-pressed="false">London</button>
+              <span class="map-pin cambridge-pin">Cambridge</span>
             </div>
-            <div class="postcard" aria-live="polite" aria-atomic="true">
+            <div class="postcard">
               <small>United Kingdom</small>
               <h3>Hello from Cambridge!</h3>
-              <p class="cambridge-note">University of Cambridge <span class="dates">July 19 – August 1</span></p>
+              <p>University of Cambridge <span class="dates">July 19 – August 1</span></p>
             </div>
           </div>
         </div>
         <figcaption id="travel-notes">
-          <span class="map-hint">Cambridge and London, United Kingdom</span>
+          <span class="map-hint">Cambridge, United Kingdom</span>
           <span>Map data · <a href="https://www.naturalearthdata.com/">Natural Earth</a></span>
         </figcaption>
         <noscript><p>Cambridge · University of Cambridge · July 19 – August 1</p></noscript>
@@ -454,19 +449,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const country = atlas.querySelector('.travel-country');
     const countryPin = world.querySelector('.country-pin');
     const back = country.querySelector('.world-return');
-    const pins = country.querySelectorAll('.map-pin');
-    const note = country.querySelector('.cambridge-note');
-    const title = country.querySelector('.postcard h3');
     const hint = atlas.querySelector('.map-hint');
-    const worldHint = 'Hover or tap the UK pin to explore Cambridge and London.';
+    const cityCaption = hint.textContent;
+    const worldHint = 'Hover or tap the UK pin to explore Cambridge.';
     hint.textContent = worldHint;
     let hoverTimer;
-
-    function selectCity(pin) {
-      for (const other of pins) other.setAttribute('aria-pressed', String(other === pin));
-      title.textContent = 'Hello from ' + pin.textContent + '!';
-      note.hidden = !pin.classList.contains('cambridge-pin');
-    }
 
     function openCountry(moveFocus) {
       clearTimeout(hoverTimer);
@@ -475,8 +462,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       stage.classList.add('is-zoomed');
       if (moveFocus || document.activeElement === countryPin) back.focus({preventScroll: true});
       world.inert = true;
-      selectCity(pins[0]);
-      hint.textContent = 'Hover or tap a city to open its postcard.';
+      hint.textContent = cityCaption;
     }
 
     function showWorld() {
@@ -495,12 +481,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       event.preventDefault();
       openCountry(true);
     });
-    for (const pin of pins) {
-      pin.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse') selectCity(pin);
-      });
-      pin.addEventListener('click', () => selectCity(pin));
-    }
     back.addEventListener('click', showWorld);
     atlas.addEventListener('keydown', event => {
       if (event.key === 'Escape' && !country.hidden) showWorld();
