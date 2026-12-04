@@ -42,6 +42,22 @@
       margin-top: 1rem;
       font-size: clamp(1.05rem, 1.6vw, 1.15rem);
     }
+    .profile-intro {
+      display: grid;
+      grid-template-columns: clamp(8rem, 17vw, 10rem) minmax(0, 1fr);
+      grid-template-areas: "photo name" "photo bio";
+      gap: 0.7rem clamp(1.25rem, 3.5vw, 2rem);
+      align-items: center;
+    }
+    .portrait {
+      grid-area: photo;
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0.45rem;
+    }
+    .profile-intro h1 { grid-area: name; align-self: end; }
+    .profile-intro p { grid-area: bio; align-self: start; margin: 0; }
     .profile-details {
       display: flex;
       flex-wrap: wrap;
@@ -78,6 +94,14 @@
       color: var(--secondary);
       font-size: 0.95rem;
       text-wrap: pretty;
+    }
+    @media (max-width: 36rem) {
+      .profile-intro {
+        grid-template-columns: clamp(4.5rem, 20vw, 6.5rem) minmax(0, 1fr);
+        grid-template-areas: "photo name" "bio bio";
+        gap: 1rem;
+      }
+      .profile-intro h1 { align-self: center; font-size: clamp(2.2rem, 8vw, 2.7rem); }
     }
     @media print {
       main { width: auto; margin: 0; }
@@ -294,8 +318,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body>
   <main>
     <header aria-label="About Yiming Luo">
-      <h1>Yiming Luo</h1>
-      <p>I’m a second-year undergraduate majoring in artificial intelligence at Harbin Institute of Technology. My research interests include data-centric AI and multimodal AI.</p>
+      <div class="profile-intro">
+        <h1>Yiming Luo</h1>
+        <img class="portrait" src="portrait.jpg" width="474" height="550" alt="Portrait of Yiming Luo">
+        <p>I’m a second-year undergraduate majoring in artificial intelligence at Harbin Institute of Technology. My research interests include data-centric AI and multimodal AI.</p>
+      </div>
       <p class="profile-details">
         <span class="contact-links">
           <a href="mailto:luoyiming@stu.hit.edu.cn">luoyiming@stu.hit.edu.cn</a>
