@@ -147,9 +147,8 @@
       display: flex; flex-direction: column; justify-content: center;
       padding: clamp(0.9rem, 3.5vw, 2rem); border-inline-start: 1px solid var(--rule);
     }
-    .postcard small { font: 400 0.8rem/1.5 var(--sans); color: var(--secondary); }
-    .postcard h3 { margin: 0.45rem 0; font-size: clamp(1.25rem, 3vw, 1.75rem); line-height: 1.25; }
-    .postcard .dates { display: block; margin-top: 0.15rem; }
+    .postcard h3 { font-size: clamp(1.25rem, 3vw, 1.75rem); line-height: 1.25; }
+    .postcard .dates { margin-top: 0.45rem; }
     @media (max-width: 36rem) {
       .travel-country:not([hidden]) { grid-template-columns: 1fr; }
       .postcard { border-inline-start: 0; border-top: 1px solid var(--rule); }
@@ -431,9 +430,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span class="map-pin city-pin cambridge-pin">Cambridge</span>
             </div>
             <div class="postcard">
-              <small>United Kingdom</small>
-              <h3>Hello from Cambridge!</h3>
-              <p>University of Cambridge <span class="dates">July 19 – August 1</span></p>
+              <h3>University of Cambridge</h3>
+              <p class="dates">July 19 – August 1</p>
             </div>
           </div>
           <div class="travel-country" id="china-postcard" hidden>
@@ -443,9 +441,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span class="map-pin city-pin harbin-pin pin-label-left">Harbin</span>
             </div>
             <div class="postcard">
-              <small>China</small>
-              <h3>Hello from Harbin!</h3>
-              <p>Harbin Institute of Technology <span class="dates"><time datetime="2025-11">November 2025</time> – <time datetime="2028-06">June 2028</time> (expected)</span></p>
+              <h3>Harbin Institute of Technology</h3>
+              <p class="dates"><time datetime="2025-11">November 2025</time> – <time datetime="2028-06">June 2028</time> (expected)</p>
             </div>
           </div>
         </div>
