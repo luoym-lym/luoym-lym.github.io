@@ -100,9 +100,8 @@
       position: relative; isolation: isolate; overflow: hidden;
       border: 1px solid var(--rule); border-radius: 0.5rem; background: #e1ebe5;
     }
-    .travel-world, .uk-map { position: relative; }
+    .travel-world, .regional-map { position: relative; }
     .travel-stage img { display: block; width: 100%; height: auto; }
-    .travel-world { transform-origin: 49.5% 18%; }
     .travel-stage.is-zoomed .travel-world {
       position: absolute; inset: 0 0 auto; pointer-events: none;
       transform: scale(5); opacity: 0;
@@ -127,12 +126,19 @@
       content: ""; flex: none; width: 0.55rem; height: 0.55rem;
       border-radius: 50%; background: #b0522f;
     }
-    .country-pin:is(:hover, :focus-visible), .cambridge-pin {
+    .country-pin:is(:hover, :focus-visible), .city-pin {
       border-color: var(--accent); background: #fff1d9; z-index: 2;
     }
     .travel-atlas :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .country-pin { left: 49.5%; top: 18%; }
-    .cambridge-pin { left: 61.089%; top: 74.754%; cursor: default; }
+    .uk-pin { left: 49.5%; top: 18%; }
+    .china-pin { left: 76.264%; top: 28.649%; }
+    .city-pin { cursor: default; }
+    .cambridge-pin { left: 61.089%; top: 74.754%; }
+    .harbin-pin { left: 80.9%; top: 35.586%; }
+    .pin-label-left {
+      flex-direction: row-reverse; padding-inline: 0.5rem 0.3rem;
+      transform: translate(calc(-100% + 0.62rem), -50%);
+    }
     .world-return {
       position: absolute; left: 0.55rem; top: 0.55rem; border-radius: 0.3rem;
       padding: 0.28rem 0.55rem;
@@ -414,14 +420,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <figure class="travel-atlas">
         <div class="travel-stage">
           <div class="travel-world">
-            <img src="travel-world.webp" width="1200" height="600" alt="World map with the United Kingdom highlighted">
-            <a class="map-pin country-pin" href="#cambridge-visit" aria-label="Explore Cambridge in the United Kingdom">United Kingdom</a>
+            <img src="travel-world.webp" width="1200" height="600" alt="World map with the United Kingdom and China highlighted">
+            <a class="map-pin country-pin uk-pin pin-label-left" href="#cambridge-visit" aria-controls="uk-postcard" aria-label="Explore Cambridge in the United Kingdom">United Kingdom</a>
+            <a class="map-pin country-pin china-pin" href="#harbin-visit" aria-controls="china-postcard" aria-label="Explore Harbin in China">China</a>
           </div>
-          <div class="travel-country" hidden>
-            <div class="uk-map">
+          <div class="travel-country" id="uk-postcard" hidden>
+            <div class="regional-map">
               <img src="travel-uk.webp" width="720" height="720" alt="Map of the United Kingdom showing Cambridge in England">
               <button class="world-return" type="button">World map</button>
-              <span class="map-pin cambridge-pin">Cambridge</span>
+              <span class="map-pin city-pin cambridge-pin">Cambridge</span>
             </div>
             <div class="postcard">
               <small>United Kingdom</small>
@@ -429,8 +436,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <p>University of Cambridge <span class="dates">July 19 – August 1</span></p>
             </div>
           </div>
+          <div class="travel-country" id="china-postcard" hidden>
+            <div class="regional-map">
+              <img src="travel-china.webp" width="720" height="720" alt="Map of China showing Harbin in the northeast">
+              <button class="world-return" type="button">World map</button>
+              <span class="map-pin city-pin harbin-pin pin-label-left">Harbin</span>
+            </div>
+            <div class="postcard">
+              <small>China</small>
+              <h3>Hello from Harbin!</h3>
+              <p>Harbin Institute of Technology <span class="dates"><time datetime="2025-11">November 2025</time> – <time datetime="2028-06">June 2028</time> (expected)</span></p>
+            </div>
+          </div>
         </div>
-        <noscript><p id="cambridge-visit">Cambridge · University of Cambridge · July 19 – August 1</p></noscript>
+        <noscript>
+          <p id="cambridge-visit">Cambridge · University of Cambridge · July 19 – August 1</p>
+          <p id="harbin-visit">Harbin · Harbin Institute of Technology · November 2025 – June 2028 (expected)</p>
+        </noscript>
       </figure>
     </section>
   </main>
@@ -438,38 +460,47 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const atlas = document.querySelector('.travel-atlas');
     const stage = atlas.querySelector('.travel-stage');
     const world = atlas.querySelector('.travel-world');
-    const country = atlas.querySelector('.travel-country');
-    const countryPin = world.querySelector('.country-pin');
-    const back = country.querySelector('.world-return');
     let hoverTimer;
+    let activePin;
 
-    function openCountry(moveFocus) {
+    function openCountry(pin, moveFocus) {
       clearTimeout(hoverTimer);
-      if (!country.hidden) return;
+      if (activePin) return;
+      activePin = pin;
+      const country = document.getElementById(pin.getAttribute('aria-controls'));
+      const position = getComputedStyle(pin);
+      world.style.transformOrigin = position.left + ' ' + position.top;
       country.hidden = false;
       stage.classList.add('is-zoomed');
-      if (moveFocus || document.activeElement === countryPin) back.focus({preventScroll: true});
+      if (moveFocus || document.activeElement === pin) {
+        country.querySelector('.world-return').focus({preventScroll: true});
+      }
       world.inert = true;
     }
 
     function showWorld() {
-      country.hidden = true;
+      document.getElementById(activePin.getAttribute('aria-controls')).hidden = true;
       world.inert = false;
       stage.classList.remove('is-zoomed');
-      countryPin.focus({preventScroll: true});
+      activePin.focus({preventScroll: true});
+      activePin = null;
     }
 
-    countryPin.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') hoverTimer = setTimeout(() => openCountry(false), 180);
-    });
-    countryPin.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
-    countryPin.addEventListener('click', event => {
-      event.preventDefault();
-      openCountry(true);
-    });
-    back.addEventListener('click', showWorld);
-    atlas.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !country.hidden) showWorld();
+    for (const pin of world.querySelectorAll('.country-pin')) {
+      pin.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') hoverTimer = setTimeout(() => openCountry(pin, false), 180);
+      });
+      pin.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+      pin.addEventListener('click', event => {
+        event.preventDefault();
+        openCountry(pin, true);
+      });
+    }
+    for (const back of atlas.querySelectorAll('.world-return')) {
+      back.addEventListener('click', showWorld);
+    }
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && activePin) showWorld();
     });
   </script>
 </body>
