@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=1440">
   <meta name="description" content="Yiming Luo studies artificial intelligence at Harbin Institute of Technology. Research interests include data-centric AI and multimodal AI.">
   <title>Yiming Luo | Harbin Institute of Technology</title>
   <style>
     :root {
       color-scheme: light;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
       --paper: #f8f5ed;
       --ink: #322e29;
       --secondary: #645b52;
@@ -149,20 +151,8 @@
     }
     .postcard h3 { font-size: clamp(1.25rem, 3vw, 1.75rem); line-height: 1.25; }
     .postcard .dates { margin-top: 0.45rem; }
-    @media (max-width: 36rem) {
-      .travel-country:not([hidden]) { grid-template-columns: 1fr; }
-      .postcard { border-inline-start: 0; border-top: 1px solid var(--rule); }
-    }
     @media (prefers-reduced-motion: reduce) {
       .travel-stage.is-zoomed .travel-world, .travel-country:not([hidden]) { transition: none; animation: none; }
-    }
-    @media (max-width: 36rem) {
-      .profile-intro {
-        grid-template-columns: clamp(5rem, 22vw, 7rem) minmax(0, 1fr);
-        grid-template-areas: "photo name" "bio bio";
-        gap: 1rem;
-      }
-      .profile-intro h1 { align-self: center; font-size: clamp(2.075rem, 7.5vw, 2.55rem); }
     }
     @media print {
       main { width: auto; margin: 0; }
