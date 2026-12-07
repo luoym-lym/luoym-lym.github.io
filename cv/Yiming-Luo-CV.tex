@@ -1,0 +1,43 @@
+% One-page research CV. In Overleaf, paste this file into main.tex and compile with pdfLaTeX.
+% Edit the content below "BEGIN CV". Remove any lines that do not serve your application.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella}
+\usepackage{microtype}
+\usepackage[a4paper,left=27mm,right=27mm,top=25mm,bottom=23mm]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Yiming Luo - Curriculum Vitae},pdfauthor={Yiming Luo}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+\definecolor{secondary}{gray}{0.27}
+\definecolor{rulegray}{gray}{0.72}
+\newcommand{\cvsection}[1]{\par\addvspace{21pt}{\large\bfseries #1\par}\vspace{2pt}{\color{rulegray}\hrule height .45pt}\vspace{8pt}}
+\newcommand{\meta}[1]{{\small\color{secondary}#1}}
+\newcommand{\sep}{\enspace\textperiodcentered\enspace}
+\begin{document}
+% ---------------- BEGIN CV ----------------
+{\fontsize{32}{38}\selectfont\bfseries Yiming Luo\par}
+\vspace{5pt}
+\href{mailto:luoyiming@stu.hit.edu.cn}{luoyiming@stu.hit.edu.cn}\par
+\href{https://github.com/luoym-lym}{https://github.com/luoym-lym}\par
+
+\cvsection{Education}
+\textbf{Harbin Institute of Technology}\hfill\meta{Harbin, China}\par
+Undergraduate, Artificial Intelligence\hfill\meta{Sep 2025 -- Jul 2028 (expected)}\par
+GPA 3.93/4.00\par
+% Optionally add your official degree title.
+
+\cvsection{Publications}
+% Keep the published author order. Bold your own name.
+\textbf{Yiming Luo}, Rongqiang Zhao, and Jie Liu.\par
+\href{https://arxiv.org/abs/2609.01051}{\textit{SAGE: Subpopulation-Aware Generative Enhancement for Mitigating Spurious Correlations.}}\par
+\textbf{AAAI 2027}\sep\href{https://arxiv.org/abs/2609.01051}{arXiv:2609.01051}\par
+
+\cvsection{Research Experience}
+\textbf{Research Center of Ubiquitous Computing and Intelligent Systems}\hfill\meta{Nov 2025 -- present}\par
+\meta{Advisors: Associate Professor Rongqiang Zhao and Professor Jie Liu}\par
+\end{document}
