@@ -77,6 +77,7 @@
       letter-spacing: -0.025em;
       line-height: 1.35;
     }
+    #experience, #publications { font-size: 1.55rem; }
     article { margin-top: 0.85rem; }
     h3 {
       margin: 0;
@@ -92,8 +93,9 @@
       align-items: baseline;
     }
     .research-entry p { margin: 0; }
-    .research-entry .dates, .research-entry .details { text-align: right; }
-    .research-entry .research-focus { grid-column: 1 / -1; }
+    .research-entry h3 { font-size: inherit; }
+    .research-entry .dates { text-align: right; }
+    .research-entry .details, .research-entry .research-focus { grid-column: 1 / -1; }
     article strong { font-weight: 500; }
     .details, .dates { color: var(--secondary); }
     .dates, .publication-status { font: 400 0.875rem/1.65 var(--sans); }
@@ -396,9 +398,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <section aria-labelledby="experience">
       <h2 id="experience">Research Experience</h2>
       <article class="research-entry">
-        <h3>Undergraduate Researcher</h3>
+        <h3><strong>Research Center of Ubiquitous Computing and Intelligent Systems</strong>, Harbin Institute of Technology</h3>
         <p class="dates"><time datetime="2025-11">November 2025</time> – Present</p>
-        <p>Research Center of Ubiquitous Computing and Intelligent Systems, Harbin Institute of Technology</p>
         <p class="details">Advised by Associate Professor Rongqiang Zhao and Professor Jie Liu.</p>
         <p class="research-focus">Study how data generation can improve the robustness of AI systems.</p>
       </article>
